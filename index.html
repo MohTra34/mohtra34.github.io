@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Traoré - Statisticien économiste</title>
+<meta name="description" content="Mohamed Traoré, ingénieur statisticien économiste (ISE, ENSAE Dakar). Évaluation d'impact, économétrie et visualisation de données.">
+<meta name="author" content="Mohamed Traoré">
+
+<!-- Favicon : initiales MT blanches sur fond bleu (SVG en data: URI) -->
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTMiIGZpbGw9IiMxMjRFNzgiLz48dGV4dCB4PSIzMiIgeT0iNDQiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLCBzZXJpZiIgZm9udC1zaXplPSIzMiIgZm9udC13ZWlnaHQ9IjcwMCIgZmlsbD0iI0ZGRkZGRiIgdGV4dC1hbmNob3I9Im1pZGRsZSI+TVQ8L3RleHQ+PC9zdmc+">
+
+<!--
+  APERÇU DE PARTAGE (Open Graph / Twitter) :
+  - Héberger partage.png ET CV-Mohamed_TRAORE.pdf À CÔTÉ de cette page (même dossier).
+  - LinkedIn / WhatsApp exigent une URL ABSOLUE pour og:image et og:url. Une fois la page
+    en ligne, remplacer "partage.png" par l'URL complète (ex. https://mon-domaine/partage.png)
+    et renseigner og:url avec l'adresse de la page.
+-->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mohamed Traoré - Statisticien économiste">
+<meta property="og:description" content="Évaluation d'impact, économétrie et visualisation de données. ISE (ENSAE Dakar), basé à Dakar.">
+<meta property="og:image" content="partage.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mohamed Traoré - Statisticien économiste">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:url" content="">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mohamed Traoré - Statisticien économiste">
+<meta name="twitter:description" content="Évaluation d'impact, économétrie et visualisation de données. ISE (ENSAE Dakar), basé à Dakar.">
+<meta name="twitter:image" content="partage.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Spectral:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E2A3B;
+    --blue:#124E78;
+    --paper:#F3F5F7;
+    --card:#FFFFFF;
+    --body:#2A3A44;
+    --slate:#5A6872;
+    --amber:#C0892F;
+    --amber-ink:#8A6420;      /* or assombri pour le texte sur fond clair (contraste AA) */
+    --amber-soft:rgba(192,137,47,.14);
+    --line:#E3E7EB;
+    --line-dark:rgba(255,255,255,.16);
+    --paper-dim:#9DB1BD;
+    --sans:'Public Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    --serif:'Spectral',Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--paper);
+    color:var(--body);
+    font-size:17px;
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+  .wrap{max-width:1080px;margin-inline:auto;padding-inline:clamp(20px,5vw,52px)}
+  h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:600;line-height:1.1;letter-spacing:-.01em}
+  a{color:inherit}
+  section{scroll-margin-top:84px}
+
+  /* ---- accessibilité : lien d'évitement ---- */
+  .skip{
+    position:absolute;left:8px;top:-60px;z-index:100;
+    background:var(--ink);color:#F7FAFB;font-weight:600;font-size:.92rem;
+    padding:10px 16px;border-radius:7px;text-decoration:none;transition:top .18s;
+  }
+  .skip:focus{top:8px}
+
+  /* ---- nav ---- */
+  .nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(243,245,247,.86);
+    backdrop-filter:saturate(1.2) blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-family:var(--serif);font-weight:600;font-size:1.12rem;color:var(--ink);letter-spacing:-.01em;text-decoration:none}
+  .brand span{color:var(--slate);font-weight:500}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{position:relative;text-decoration:none;color:var(--slate);font-size:.95rem;font-weight:500;transition:color .18s}
+  .navlinks a:hover{color:var(--ink)}
+  .navlinks a.active{color:var(--ink)}
+  .navlinks a:not(.nav-cta).active::after{
+    content:"";position:absolute;left:0;right:0;bottom:-20px;height:2px;background:var(--amber);border-radius:2px;
+  }
+  .nav-cta{display:inline-block;background:var(--amber);color:var(--ink);font-weight:600;font-size:.92rem;padding:8px 16px;border-radius:6px;text-decoration:none;transition:background .18s}
+  .nav-cta:hover{background:#ac7724}
+
+  /* ---- sélecteur de langue ---- */
+  .langsw{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--card)}
+  .langsw button{
+    font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.03em;
+    padding:6px 11px;background:transparent;color:var(--slate);border:none;cursor:pointer;
+    transition:background .18s,color .18s;line-height:1;
+  }
+  .langsw button + button{border-left:1px solid var(--line)}
+  .langsw button[aria-pressed="true"]{background:var(--ink);color:#F7FAFB}
+  .langsw button:not([aria-pressed="true"]):hover{color:var(--ink)}
+
+  @media(max-width:700px){
+    .navlinks a:not(.nav-cta){display:none}
+    .navlinks{gap:12px}
+    .brand{font-size:1.02rem;white-space:nowrap}
+    .brand span{display:none}
+    .nav-cta{white-space:nowrap;padding:7px 13px;font-size:.88rem}
+  }
+
+  /* ---- hero ---- */
+  .hero{
+    background:
+      radial-gradient(120% 120% at 85% -10%, rgba(192,137,47,.18), transparent 46%),
+      linear-gradient(170deg,#0E2A3B 0%, #123A54 100%);
+    color:#EEF2F4;
+    padding-block:clamp(70px,13vw,140px);
+    border-bottom:1px solid var(--ink);
+  }
+  .eyebrow{color:var(--paper-dim);font-size:1rem;font-weight:500;margin-bottom:22px}
+  .eyebrow b{color:#EEF2F4;font-weight:600}
+  .hero h1{
+    color:#F7FAFB;
+    font-size:clamp(2.5rem,6.4vw,4.5rem);
+    line-height:1.03;
+    letter-spacing:-.02em;
+    max-width:17ch;
+  }
+  .hero .lead{
+    color:#C9D7DF;
+    font-size:clamp(1.05rem,2vw,1.28rem);
+    line-height:1.5;
+    max-width:54ch;
+    margin-top:26px;
+  }
+  .hero .avail{color:var(--paper-dim);font-size:.98rem;margin-top:20px;max-width:60ch}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{display:inline-block;font-weight:600;font-size:1rem;padding:13px 26px;border-radius:7px;text-decoration:none;transition:all .18s;cursor:pointer;border:1px solid transparent}
+  .btn-amber{background:var(--amber);color:var(--ink)}
+  .btn-amber:hover{background:#d0983f;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:#EEF2F4;border-color:rgba(255,255,255,.38)}
+  .btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+  .stats{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+    margin-top:60px;padding-top:36px;border-top:1px solid var(--line-dark);
+    max-width:760px;
+  }
+  .stat .num{font-family:var(--sans);font-weight:700;color:#F7FAFB;font-size:clamp(1.9rem,4vw,2.8rem);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+  .stat .num b{color:var(--amber);font-weight:700}
+  .stat .lbl{color:var(--paper-dim);font-size:.92rem;margin-top:10px;line-height:1.4}
+  @media(max-width:620px){.stats{grid-template-columns:1fr;gap:22px}.stat{display:flex;align-items:baseline;gap:14px}.stat .lbl{margin-top:0}}
+
+  /* ---- generic section ---- */
+  .section{padding-block:clamp(60px,9vw,112px)}
+  .section + .section{border-top:1px solid var(--line)}
+  .sec-head{max-width:62ch;margin-bottom:52px}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.35rem)}
+  .sec-head p{color:var(--slate);margin-top:16px;font-size:1.08rem}
+
+  /* ---- offres ---- */
+  .offres{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .offre{padding:4px 30px;border-left:1px solid var(--line)}
+  .offre:first-child{padding-left:0;border-left:none}
+  .offre h3{font-size:1.28rem;margin-bottom:6px}
+  .offre .delay{color:var(--amber-ink);font-weight:600;font-size:.9rem;margin-bottom:16px}
+  .offre .prob{color:var(--body);margin-bottom:20px}
+  .offre dl{font-size:.95rem;border-top:1px solid var(--line);padding-top:16px}
+  .offre dt{color:var(--slate);font-size:.82rem;margin-bottom:3px}
+  .offre dd{color:var(--ink);font-weight:500;margin-bottom:13px}
+  .offre dd:last-child{margin-bottom:0}
+  @media(max-width:760px){
+    .offres{grid-template-columns:1fr;gap:0}
+    .offre{padding:30px 0;border-left:none;border-top:1px solid var(--line)}
+    .offre:first-child{padding-top:0;border-top:none}
+  }
+
+  /* ---- projet ---- */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center}
+  .feature .tag-src{color:var(--slate);font-size:.9rem;font-weight:500;margin-bottom:14px}
+  .feature h3{font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.12;margin-bottom:18px}
+  .feature p{color:var(--body);margin-bottom:18px;max-width:50ch}
+  .feature .insight{border-left:3px solid var(--amber);padding-left:18px;color:var(--ink);font-weight:500}
+  .techs{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 28px}
+  .tech{background:var(--amber-soft);color:#7d5916;font-size:.82rem;font-weight:600;padding:5px 11px;border-radius:5px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 24px 20px}
+  .panel .ptitle{font-family:var(--sans);font-weight:600;color:var(--ink);font-size:1rem;margin-bottom:4px}
+  .panel .psub{color:var(--slate);font-size:.86rem;margin-bottom:18px}
+  .panel svg{width:100%;height:auto;display:block}
+  .panel .cap{color:var(--slate);font-size:.8rem;margin-top:14px;line-height:1.45}
+  .link-strong{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:1px}
+  .link-strong:hover{color:var(--ink)}
+  @media(max-width:800px){.feature{grid-template-columns:1fr;gap:34px}}
+
+  /* ---- parcours ---- */
+  .timeline{display:grid;gap:0;max-width:820px}
+  .tl{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
+  .tl:first-child{border-top:none;padding-top:0}
+  .tl .when{color:var(--slate);font-size:.92rem;font-weight:500;padding-top:3px}
+  .tl h3{font-size:1.2rem;font-family:var(--sans);font-weight:700;color:var(--ink);margin-bottom:3px}
+  .tl .org{color:var(--blue);font-weight:600;font-size:.98rem;margin-bottom:10px}
+  .tl p{color:var(--body);font-size:.98rem;max-width:62ch}
+  @media(max-width:620px){.tl{grid-template-columns:1fr;gap:6px}}
+
+  /* ---- compétences ---- */
+  .skillgroups{display:grid;grid-template-columns:1fr 1fr;gap:44px;max-width:900px}
+  .skillgroups h3{font-family:var(--sans);font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:9px}
+  .chip{border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:.92rem;font-weight:500;padding:7px 14px;border-radius:20px}
+  .chip.key{border-color:var(--amber);background:var(--amber-soft);color:#7d5916;font-weight:600}
+  @media(max-width:620px){.skillgroups{grid-template-columns:1fr;gap:34px}}
+
+  /* ---- contact ---- */
+  .contact{background:linear-gradient(170deg,#0E2A3B,#123A54);color:#EEF2F4}
+  .contact h2{color:#F7FAFB;font-size:clamp(1.9rem,4vw,2.6rem);max-width:16ch}
+  .contact .lead{color:#C9D7DF;margin-top:18px;max-width:52ch;font-size:1.1rem}
+  .coords{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:38px}
+  .coord .k{color:var(--paper-dim);font-size:.85rem;margin-bottom:4px}
+  .coord .v{color:#F7FAFB;font-weight:600;font-size:1.05rem;text-decoration:none}
+  .coord a.v{border-bottom:1px solid rgba(255,255,255,.3)}
+  .contact .cta-row{margin-top:40px}
+
+  footer{background:var(--ink);color:var(--paper-dim);font-size:.9rem}
+  footer .wrap{padding-block:26px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+  :focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+  .btn-ghost:focus-visible,.coord a.v:focus-visible,.skip:focus-visible{outline-color:#F7FAFB}
+
+  @media(prefers-reduced-motion:no-preference){
+    .reveal{opacity:0;transform:translateY(16px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+    .d1{animation-delay:.05s}.d2{animation-delay:.16s}.d3{animation-delay:.27s}.d4{animation-delay:.38s}.d5{animation-delay:.5s}
+    @keyframes rise{to{opacity:1;transform:none}}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1!important;transform:none!important;animation:none!important}
+    .btn-amber:hover{transform:none}
+  }
+
+  /* ---- impression / export PDF ---- */
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .nav,.skip,.langsw{display:none!important}
+    .hero .cta-row,.contact .cta-row{display:none!important}
+    body{background:#fff;color:#1b2831;font-size:11.5pt;line-height:1.45}
+    .wrap{max-width:none;padding-inline:0}
+    .hero,.contact{background:#fff!important;color:#1b2831!important;border:none;padding-block:10pt}
+    .hero h1,.contact h2{color:#0E2A3B!important}
+    .hero .lead,.hero .avail,.contact .lead,.eyebrow,.stat .lbl,.coord .k{color:#3a4a54!important}
+    .eyebrow b,.stat .num,.stat .num b,.coord .v{color:#0E2A3B!important}
+    .stats{border-top:1px solid #d7dde1;margin-top:22pt;padding-top:16pt}
+    .section{padding-block:16pt;border-top:1px solid #d7dde1}
+    .section + .section{border-top:1px solid #d7dde1}
+    a{color:#0E2A3B!important;text-decoration:none}
+    .feature{grid-template-columns:1fr 1fr;gap:24pt}
+    .panel{border:1px solid #cfd6da}
+    .offre,.tl,.feature,.panel,.skillgroups>div{break-inside:avoid}
+    .hero,.section,footer{break-inside:avoid}
+    footer{background:#fff;color:#5A6872;border-top:1px solid #d7dde1}
+    .reveal{opacity:1!important;transform:none!important;animation:none!important}
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#top" data-i18n="skip">Aller au contenu</a>
+
+<header class="nav">
+  <div class="wrap">
+    <a href="#top" class="brand">Mohamed Traoré <span>· ISE</span></a>
+    <nav class="navlinks" data-i18n-aria="nav_aria" aria-label="Navigation principale">
+      <a href="#prestations" data-i18n="nav_services">Prestations</a>
+      <a href="#projet" data-i18n="nav_project">Projet</a>
+      <a href="#parcours" data-i18n="nav_background">Parcours</a>
+      <div class="langsw" role="group" data-i18n-aria="lang_aria" aria-label="Choisir la langue">
+        <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#contact" class="nav-cta" data-i18n="nav_contact">Me contacter</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow reveal d1" data-i18n-html="eyebrow"><b>Mohamed Traoré</b> - Ingénieur statisticien économiste (ISE), ENSAE Pierre Ndiaye, Dakar</p>
+      <h1 class="reveal d2" data-i18n="hero_h1">Je transforme des données brutes en décisions claires.</h1>
+      <p class="lead reveal d3" data-i18n="hero_lead">Évaluation d'impact, économétrie et visualisation de données, au service des politiques publiques, des institutions et des organisations.</p>
+      <p class="avail reveal d3" data-i18n="hero_avail">Basé à Dakar, disponible en freelance et à distance. Mobilité Afrique de l'Ouest et international. Français courant, anglais opérationnel.</p>
+      <div class="cta-row reveal d4">
+        <a href="#contact" class="btn btn-amber" data-i18n="btn_contact">Me contacter</a>
+        <a href="#projet" class="btn btn-ghost" data-i18n="btn_project">Voir le projet</a>
+        <a href="CV-Mohamed_TRAORE.pdf" class="btn btn-ghost" download data-i18n="btn_cv">Télécharger mon CV</a>
+      </div>
+      <div class="stats reveal d5">
+        <div class="stat"><div class="num"><b>130 000+</b></div><div class="lbl" data-i18n="stat1">individus analysés à partir de bases d'enquêtes sous R</div></div>
+        <div class="stat"><div class="num">≈ 280 000</div><div class="lbl" data-i18n="stat2">exploitants traités dans une base administrative nationale</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl" data-i18n="stat3">éditions d'une grande enquête nationale harmonisées</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRESTATIONS -->
+  <section class="section" id="prestations">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="presta_h2">Ce que je peux livrer</h2>
+        <p data-i18n="presta_p">Des prestations cadrées, à livrable précis et délai court. Chaque mission repart avec des fichiers propres, reproductibles et prêts à l'emploi.</p>
+      </div>
+      <div class="offres">
+        <div class="offre">
+          <h3 data-i18n="o1_h3">Traitement &amp; valorisation d'enquêtes</h3>
+          <div class="delay" data-i18n="o1_delay">Livraison 48-72h</div>
+          <p class="prob" data-i18n="o1_prob">Des données brutes (Kobo, CSV, Excel) qui dorment, transformées en chiffres clairs et en rapport présentable.</p>
+          <dl>
+            <dt data-i18n="dt_liv">Livrable</dt><dd data-i18n="o1_d1">Base nettoyée et documentée, script R reproductible, rapport ou tableaux de synthèse.</dd>
+            <dt data-i18n="dt_qui">Pour qui</dt><dd data-i18n="o1_d2">ONG, cabinets d'études, PME, équipes de suivi-évaluation.</dd>
+          </dl>
+        </div>
+        <div class="offre">
+          <h3 data-i18n="o2_h3">Tableau de bord décisionnel</h3>
+          <div class="delay" data-i18n="o2_delay">Livraison 3-5 jours</div>
+          <p class="prob" data-i18n="o2_prob">Suivre ses indicateurs d'un coup d'œil et les mettre à jour soi-même, sans se noyer dans les fichiers.</p>
+          <dl>
+            <dt data-i18n="dt_liv">Livrable</dt><dd data-i18n="o2_d1">Dashboard Power BI ou Excel interactif (KPIs, filtres, tendances) et guide de mise à jour.</dd>
+            <dt data-i18n="dt_qui">Pour qui</dt><dd data-i18n="o2_d2">PME, coordinateurs de programme, cabinets, directions.</dd>
+          </dl>
+        </div>
+        <div class="offre">
+          <h3 data-i18n="o3_h3">Appui économétrie &amp; évaluation d'impact</h3>
+          <div class="delay" data-i18n="o3_delay">Livraison 3-7 jours</div>
+          <p class="prob" data-i18n="o3_prob">L'analyse prise en charge quand le temps manque : modèles propres et résultats fiables.</p>
+          <dl>
+            <dt data-i18n="dt_liv">Livrable</dt><dd data-i18n="o3_d1">Modélisation (DID, variables instrumentales, matching, effets fixes, ML), script R/Stata commenté, tableaux et note d'interprétation.</dd>
+            <dt data-i18n="dt_qui">Pour qui</dt><dd data-i18n="o3_d2">Chercheurs, doctorants, consultants et bureaux d'études.</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJET PHARE -->
+  <section class="section" id="projet">
+    <div class="wrap">
+      <div class="feature">
+        <div>
+          <p class="tag-src" data-i18n="proj_tag">Projet de démonstration - données publiques (Banque mondiale)</p>
+          <h3 data-i18n="proj_h3">Éducation &amp; économie en Afrique de l'Ouest</h3>
+          <p data-i18n="proj_p">Un tableau de bord qui croise la dépense publique d'éducation et les résultats scolaires de 10 pays, de 2000 à 2023. De la collecte (script R reproductible) au nettoyage, jusqu'à une page de lecture en 30 secondes.</p>
+          <p class="insight" data-i18n="proj_insight">La donnée montre que le montant dépensé ne prédit pas les résultats : le Ghana obtient un meilleur taux d'achèvement du primaire que le Niger, avec une dépense plus faible.</p>
+          <div class="techs">
+            <span class="tech">R</span><span class="tech">World Bank WDI</span><span class="tech">Power BI</span><span class="tech">Data cleaning</span>
+          </div>
+          <a href="demo-education-economie/dashboard.html" class="link-strong" data-i18n="proj_link">Voir le tableau de bord interactif</a>
+        </div>
+        <div class="panel">
+          <div class="ptitle" data-i18n="panel_title">Dépense publique d'éducation</div>
+          <div class="psub" data-i18n="panel_sub">% du PIB, 2023 - extrait (3 des 10 pays)</div>
+          <svg viewBox="0 0 640 232" role="img" data-i18n-aria="svg_aria" aria-label="Dépense publique d'éducation en pourcentage du PIB en 2023 : Sénégal 6,2 %, Niger 4,1 %, Nigéria 0,3 %.">
+            <!-- reference band 4-6% -->
+            <rect x="390.9" y="18" width="139.4" height="168" fill="rgba(192,137,47,.10)"></rect>
+            <text x="394" y="13" font-family="Public Sans,sans-serif" font-size="11" fill="#8A6420" font-weight="600" data-i18n="svg_norme">norme 4-6 %</text>
+            <!-- gridlines -->
+            <g stroke="#E3E7EB" stroke-width="1">
+              <line x1="112" y1="18" x2="112" y2="186"></line>
+              <line x1="251.4" y1="18" x2="251.4" y2="186"></line>
+              <line x1="390.9" y1="18" x2="390.9" y2="186"></line>
+              <line x1="530.3" y1="18" x2="530.3" y2="186"></line>
+            </g>
+            <g font-family="Public Sans,sans-serif" font-size="11" fill="#9aa6ae">
+              <text x="112" y="204" text-anchor="middle">0</text>
+              <text x="251.4" y="204" text-anchor="middle">2</text>
+              <text x="390.9" y="204" text-anchor="middle">4</text>
+              <text x="530.3" y="204" text-anchor="middle">6</text>
+              <text x="636" y="204" text-anchor="end" fill="#5A6872" data-i18n="svg_gdp">% du PIB</text>
+            </g>
+            <!-- country labels -->
+            <g font-family="Public Sans,sans-serif" font-size="14" fill="#0E2A3B" font-weight="500" text-anchor="end">
+              <text x="100" y="45" data-i18n="svg_c1">Sénégal</text>
+              <text x="100" y="101" data-i18n="svg_c2">Niger</text>
+              <text x="100" y="157" data-i18n="svg_c3">Nigéria</text>
+            </g>
+            <!-- bars -->
+            <rect x="112" y="27" width="432.2" height="34" rx="3" fill="#C0892F"></rect>
+            <rect x="112" y="83" width="285.8" height="34" rx="3" fill="#124E78"></rect>
+            <rect x="112" y="139" width="20.9" height="34" rx="3" fill="#7E97A9"></rect>
+            <!-- value labels (chiffres vérifiés - inchangés) -->
+            <g font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#0E2A3B">
+              <text x="552" y="49">6,2</text>
+              <text x="406" y="105">4,1</text>
+              <text x="142" y="161">0,3</text>
+            </g>
+          </svg>
+          <p class="cap" data-i18n="panel_cap">Source : Banque mondiale (World Development Indicators). Sénégal : plus gros effort budgétaire de la région ; Nigéria : parmi les plus faibles au monde.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARCOURS -->
+  <section class="section" id="parcours">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="parc_h2">Parcours</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl">
+          <div class="when">2026</div>
+          <div>
+            <h3 data-i18n="tl1_h3">Statistique &amp; évaluation d'impact</h3>
+            <div class="org">Consortium pour la Recherche Économique et Sociale (CRES), Dakar</div>
+            <p data-i18n="tl1_p">Construction et harmonisation d'une base d'enquête EHCVM (deux éditions, ~130 000 individus). Évaluation causale par méthodes quasi-expérimentales et effets fixes, mesure de l'inégalité des chances par machine learning (forêt aléatoire, décomposition de Shapley).</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="when">2021-2022</div>
+          <div>
+            <h3 data-i18n="tl2_h3">Statisticien</h3>
+            <div class="org">Cellule de Planification et Statistique (CPS-SDR), Bamako</div>
+            <p data-i18n="tl2_p">Traitement sous R d'une base administrative nationale sur la filière maraîchère (7 régions, ~280 000 exploitants) : apurement, caractérisation de la filière et rédaction du rapport d'étude.</p>
+          </div>
+        </div>
+        <div class="tl">
+          <div class="when">2023-2026</div>
+          <div>
+            <h3 data-i18n="tl3_h3">Ingénieur Statisticien Économiste (ISE)</h3>
+            <div class="org">ENSAE Pierre Ndiaye, Dakar</div>
+            <p data-i18n="tl3_p">Spécialisation en analyse et évaluation des politiques publiques et en économétrie.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPÉTENCES -->
+  <section class="section" id="competences">
+    <div class="wrap">
+      <div class="sec-head"><h2 data-i18n="comp_h2">Compétences &amp; outils</h2></div>
+      <div class="skillgroups">
+        <div>
+          <h3 data-i18n="comp_methods">Méthodes</h3>
+          <div class="chips">
+            <span class="chip key" data-i18n="chip_impact">Évaluation d'impact</span>
+            <span class="chip key" data-i18n="chip_econ">Économétrie</span>
+            <span class="chip" data-i18n="chip_causal">Méthodes causales</span>
+            <span class="chip" data-i18n="chip_ml">Machine learning</span>
+            <span class="chip" data-i18n="chip_data">Analyse de données</span>
+            <span class="chip" data-i18n="chip_eco">Analyse économique</span>
+          </div>
+        </div>
+        <div>
+          <h3 data-i18n="comp_tools">Outils</h3>
+          <div class="chips">
+            <span class="chip key">R</span>
+            <span class="chip key">Stata</span>
+            <span class="chip key">Power BI</span>
+            <span class="chip">Excel</span>
+            <span class="chip">SQL</span>
+            <span class="chip">SPSS</span>
+            <span class="chip">Python</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <h2 data-i18n="contact_h2">Discutons de votre projet.</h2>
+      <p class="lead" data-i18n="contact_lead">Une base de données à exploiter, un tableau de bord à construire, une analyse à fiabiliser ? Dites-moi ce dont vous avez besoin.</p>
+      <div class="coords">
+        <div class="coord">
+          <div class="k" data-i18n="c_email">E-mail</div>
+          <a class="v" href="mailto:mohtra606@gmail.com">mohtra606@gmail.com</a>
+        </div>
+        <div class="coord">
+          <div class="k" data-i18n="c_phone">Téléphone</div>
+          <a class="v" href="tel:+221776222509">+221 77 622 25 09</a>
+        </div>
+        <div class="coord">
+          <div class="k" data-i18n="c_linkedin">LinkedIn</div>
+          <a class="v" href="https://www.linkedin.com/in/mohamed-traoré-ise" data-i18n="c_linkedin_v">Profil LinkedIn</a>
+        </div>
+        <div class="coord">
+          <div class="k" data-i18n="c_location">Localisation</div>
+          <div class="v" data-i18n="c_location_v">Dakar, Sénégal</div>
+        </div>
+      </div>
+      <div class="cta-row">
+        <a href="mailto:mohtra606@gmail.com" class="btn btn-amber" data-i18n="btn_email">Écrire un e-mail</a>
+        <a href="CV-Mohamed_TRAORE.pdf" class="btn btn-ghost" download data-i18n="btn_cv">Télécharger mon CV</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i18n="foot1">Mohamed Traoré - Statisticien économiste, Dakar</span>
+    <span data-i18n="foot2">Données réelles, sans embellissement.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var I18N = {
+    fr:{
+      meta_title:"Mohamed Traoré - Statisticien économiste",
+      meta_desc:"Mohamed Traoré, ingénieur statisticien économiste (ISE, ENSAE Dakar). Évaluation d'impact, économétrie et visualisation de données.",
+      nav_aria:"Navigation principale",
+      lang_aria:"Choisir la langue",
+      skip:"Aller au contenu",
+      nav_services:"Prestations", nav_project:"Projet", nav_background:"Parcours", nav_contact:"Me contacter",
+      eyebrow:"<b>Mohamed Traoré</b> - Ingénieur statisticien économiste (ISE), ENSAE Pierre Ndiaye, Dakar",
+      hero_h1:"Je transforme des données brutes en décisions claires.",
+      hero_lead:"Évaluation d'impact, économétrie et visualisation de données, au service des politiques publiques, des institutions et des organisations.",
+      hero_avail:"Basé à Dakar, disponible en freelance et à distance. Mobilité Afrique de l'Ouest et international. Français courant, anglais opérationnel.",
+      btn_contact:"Me contacter", btn_project:"Voir le projet", btn_cv:"Télécharger mon CV",
+      stat1:"individus analysés à partir de bases d'enquêtes sous R",
+      stat2:"exploitants traités dans une base administrative nationale",
+      stat3:"éditions d'une grande enquête nationale harmonisées",
+      presta_h2:"Ce que je peux livrer",
+      presta_p:"Des prestations cadrées, à livrable précis et délai court. Chaque mission repart avec des fichiers propres, reproductibles et prêts à l'emploi.",
+      o1_h3:"Traitement & valorisation d'enquêtes", o1_delay:"Livraison 48-72h",
+      o1_prob:"Des données brutes (Kobo, CSV, Excel) qui dorment, transformées en chiffres clairs et en rapport présentable.",
+      o1_d1:"Base nettoyée et documentée, script R reproductible, rapport ou tableaux de synthèse.",
+      o1_d2:"ONG, cabinets d'études, PME, équipes de suivi-évaluation.",
+      o2_h3:"Tableau de bord décisionnel", o2_delay:"Livraison 3-5 jours",
+      o2_prob:"Suivre ses indicateurs d'un coup d'œil et les mettre à jour soi-même, sans se noyer dans les fichiers.",
+      o2_d1:"Dashboard Power BI ou Excel interactif (KPIs, filtres, tendances) et guide de mise à jour.",
+      o2_d2:"PME, coordinateurs de programme, cabinets, directions.",
+      o3_h3:"Appui économétrie & évaluation d'impact", o3_delay:"Livraison 3-7 jours",
+      o3_prob:"L'analyse prise en charge quand le temps manque : modèles propres et résultats fiables.",
+      o3_d1:"Modélisation (DID, variables instrumentales, matching, effets fixes, ML), script R/Stata commenté, tableaux et note d'interprétation.",
+      o3_d2:"Chercheurs, doctorants, consultants et bureaux d'études.",
+      dt_liv:"Livrable", dt_qui:"Pour qui",
+      proj_tag:"Projet de démonstration - données publiques (Banque mondiale)",
+      proj_h3:"Éducation & économie en Afrique de l'Ouest",
+      proj_p:"Un tableau de bord qui croise la dépense publique d'éducation et les résultats scolaires de 10 pays, de 2000 à 2023. De la collecte (script R reproductible) au nettoyage, jusqu'à une page de lecture en 30 secondes.",
+      proj_insight:"La donnée montre que le montant dépensé ne prédit pas les résultats : le Ghana obtient un meilleur taux d'achèvement du primaire que le Niger, avec une dépense plus faible.",
+      proj_link:"Voir le tableau de bord interactif",
+      panel_title:"Dépense publique d'éducation",
+      panel_sub:"% du PIB, 2023 - extrait (3 des 10 pays)",
+      svg_aria:"Dépense publique d'éducation en pourcentage du PIB en 2023 : Sénégal 6,2 %, Niger 4,1 %, Nigéria 0,3 %.",
+      svg_norme:"norme 4-6 %", svg_gdp:"% du PIB", svg_c1:"Sénégal", svg_c2:"Niger", svg_c3:"Nigéria",
+      panel_cap:"Source : Banque mondiale (World Development Indicators). Sénégal : plus gros effort budgétaire de la région ; Nigéria : parmi les plus faibles au monde.",
+      parc_h2:"Parcours",
+      tl1_h3:"Statistique & évaluation d'impact",
+      tl1_p:"Construction et harmonisation d'une base d'enquête EHCVM (deux éditions, ~130 000 individus). Évaluation causale par méthodes quasi-expérimentales et effets fixes, mesure de l'inégalité des chances par machine learning (forêt aléatoire, décomposition de Shapley).",
+      tl2_h3:"Statisticien",
+      tl2_p:"Traitement sous R d'une base administrative nationale sur la filière maraîchère (7 régions, ~280 000 exploitants) : apurement, caractérisation de la filière et rédaction du rapport d'étude.",
+      tl3_h3:"Ingénieur Statisticien Économiste (ISE)",
+      tl3_p:"Spécialisation en analyse et évaluation des politiques publiques et en économétrie.",
+      comp_h2:"Compétences & outils", comp_methods:"Méthodes", comp_tools:"Outils",
+      chip_impact:"Évaluation d'impact", chip_econ:"Économétrie", chip_causal:"Méthodes causales",
+      chip_ml:"Machine learning", chip_data:"Analyse de données", chip_eco:"Analyse économique",
+      contact_h2:"Discutons de votre projet.",
+      contact_lead:"Une base de données à exploiter, un tableau de bord à construire, une analyse à fiabiliser ? Dites-moi ce dont vous avez besoin.",
+      c_email:"E-mail", c_phone:"Téléphone", c_linkedin:"LinkedIn", c_linkedin_v:"Profil LinkedIn",
+      c_location:"Localisation", c_location_v:"Dakar, Sénégal", btn_email:"Écrire un e-mail",
+      foot1:"Mohamed Traoré - Statisticien économiste, Dakar", foot2:"Données réelles, sans embellissement."
+    },
+    en:{
+      meta_title:"Mohamed Traoré - Statistician-economist",
+      meta_desc:"Mohamed Traoré, statistician-economist engineer (ISE, ENSAE Dakar). Impact evaluation, econometrics and data visualization.",
+      nav_aria:"Main navigation",
+      lang_aria:"Choose language",
+      skip:"Skip to content",
+      nav_services:"Services", nav_project:"Project", nav_background:"Background", nav_contact:"Contact",
+      eyebrow:"<b>Mohamed Traoré</b> - Statistician-economist engineer (ISE), ENSAE Pierre Ndiaye, Dakar",
+      hero_h1:"I turn raw data into clear decisions.",
+      hero_lead:"Impact evaluation, econometrics and data visualization, supporting public policy, institutions and organizations.",
+      hero_avail:"Based in Dakar, available for freelance and remote work. Open to assignments across West Africa and internationally. Fluent French, working-level English.",
+      btn_contact:"Get in touch", btn_project:"See the project", btn_cv:"Download my CV",
+      stat1:"individuals analyzed from survey datasets in R",
+      stat2:"farm operators processed in a national administrative database",
+      stat3:"editions of a major national survey, harmonized",
+      presta_h2:"What I can deliver",
+      presta_p:"Clearly scoped services with a defined deliverable and a short turnaround. Every engagement ends with clean, reproducible, ready-to-use files.",
+      o1_h3:"Survey processing & analysis", o1_delay:"Delivery in 48-72h",
+      o1_prob:"Raw data (Kobo, CSV, Excel) sitting unused, turned into clear figures and a presentable report.",
+      o1_d1:"Cleaned, documented dataset, reproducible R script, report or summary tables.",
+      o1_d2:"NGOs, research firms, SMEs, monitoring-and-evaluation teams.",
+      o2_h3:"Decision-making dashboard", o2_delay:"Delivery in 3-5 days",
+      o2_prob:"Track your indicators at a glance and update them yourself, without drowning in files.",
+      o2_d1:"Interactive Power BI or Excel dashboard (KPIs, filters, trends) and an update guide.",
+      o2_d2:"SMEs, program coordinators, consultancies, management teams.",
+      o3_h3:"Econometrics & impact-evaluation support", o3_delay:"Delivery in 3-7 days",
+      o3_prob:"Analysis taken off your hands when time is short: clean models and reliable results.",
+      o3_d1:"Modeling (DID, instrumental variables, matching, fixed effects, ML), commented R/Stata script, tables and an interpretation note.",
+      o3_d2:"Researchers, PhD students, consultants and research offices.",
+      dt_liv:"Deliverable", dt_qui:"For whom",
+      proj_tag:"Demonstration project - public data (World Bank)",
+      proj_h3:"Education & economy in West Africa",
+      proj_p:"A dashboard that cross-references public education spending with school outcomes for 10 countries, from 2000 to 2023. From collection (reproducible R script) to cleaning, through to a page you can read in 30 seconds.",
+      proj_insight:"The data shows that the amount spent does not predict outcomes: Ghana achieves a higher primary-completion rate than Niger, with lower spending.",
+      proj_link:"View the interactive dashboard",
+      panel_title:"Public spending on education",
+      panel_sub:"% of GDP, 2023 - sample (3 of 10 countries)",
+      svg_aria:"Public spending on education as a percentage of GDP in 2023: Senegal 6,2%, Niger 4,1%, Nigeria 0,3%.",
+      svg_norme:"4-6% benchmark", svg_gdp:"% of GDP", svg_c1:"Senegal", svg_c2:"Niger", svg_c3:"Nigeria",
+      panel_cap:"Source: World Bank (World Development Indicators). Senegal: the region's largest budget effort; Nigeria: among the lowest in the world.",
+      parc_h2:"Background",
+      tl1_h3:"Statistics & impact evaluation",
+      tl1_p:"Building and harmonizing an EHCVM survey dataset (two editions, ~130 000 individuals). Causal evaluation using quasi-experimental methods and fixed effects, measuring inequality of opportunity with machine learning (random forest, Shapley decomposition).",
+      tl2_h3:"Statistician",
+      tl2_p:"Processing, in R, a national administrative database on the market-gardening sector (7 regions, ~280 000 farm operators): data cleaning, sector profiling and writing the study report.",
+      tl3_h3:"Statistician-Economist Engineer (ISE)",
+      tl3_p:"Specialization in public-policy analysis and evaluation, and in econometrics.",
+      comp_h2:"Skills & tools", comp_methods:"Methods", comp_tools:"Tools",
+      chip_impact:"Impact evaluation", chip_econ:"Econometrics", chip_causal:"Causal methods",
+      chip_ml:"Machine learning", chip_data:"Data analysis", chip_eco:"Economic analysis",
+      contact_h2:"Let's talk about your project.",
+      contact_lead:"A database to put to use, a dashboard to build, an analysis to make reliable? Tell me what you need.",
+      c_email:"Email", c_phone:"Phone", c_linkedin:"LinkedIn", c_linkedin_v:"LinkedIn profile",
+      c_location:"Location", c_location_v:"Dakar, Senegal", btn_email:"Send an email",
+      foot1:"Mohamed Traoré - Statistician-economist, Dakar", foot2:"Real data, no embellishment."
+    }
+  };
+
+  function setLang(lang){
+    var d = I18N[lang];
+    if(!d) return;
+    document.documentElement.lang = lang;
+    var i, els;
+    els = document.querySelectorAll('[data-i18n]');
+    for(i=0;i<els.length;i++){ var k=els[i].getAttribute('data-i18n'); if(d[k]!=null) els[i].textContent=d[k]; }
+    els = document.querySelectorAll('[data-i18n-html]');
+    for(i=0;i<els.length;i++){ var kh=els[i].getAttribute('data-i18n-html'); if(d[kh]!=null) els[i].innerHTML=d[kh]; }
+    els = document.querySelectorAll('[data-i18n-aria]');
+    for(i=0;i<els.length;i++){ var ka=els[i].getAttribute('data-i18n-aria'); if(d[ka]!=null) els[i].setAttribute('aria-label',d[ka]); }
+    if(d.meta_title) document.title=d.meta_title;
+    var md=document.querySelector('meta[name="description"]');
+    if(md && d.meta_desc) md.setAttribute('content',d.meta_desc);
+    var btns=document.querySelectorAll('.langsw button');
+    for(i=0;i<btns.length;i++){ btns[i].setAttribute('aria-pressed', String(btns[i].getAttribute('data-lang')===lang)); }
+    try{ localStorage.setItem('portfolio_lang',lang); }catch(e){}
+  }
+
+  // --- init langue ---
+  var saved='fr';
+  try{ var s=localStorage.getItem('portfolio_lang'); if(s==='fr'||s==='en') saved=s; }catch(e){}
+  setLang(saved);
+  var btns=document.querySelectorAll('.langsw button');
+  for(var b=0;b<btns.length;b++){
+    btns[b].addEventListener('click', function(){ setLang(this.getAttribute('data-lang')); });
+  }
+
+  // --- scroll-spy : surbrillance de la section active ---
+  var links=[].slice.call(document.querySelectorAll('.navlinks a:not(.nav-cta)'));
+  function linkFor(id){ for(var i=0;i<links.length;i++){ if(links[i].getAttribute('href')==='#'+id) return links[i]; } return null; }
+  function setActive(id){
+    for(var i=0;i<links.length;i++){ links[i].classList.remove('active'); links[i].removeAttribute('aria-current'); }
+    var a=linkFor(id); if(a){ a.classList.add('active'); a.setAttribute('aria-current','true'); }
+  }
+  var ids=['prestations','projet','parcours','competences','contact'];
+  var secs=[];
+  for(var s2=0;s2<ids.length;s2++){ var el=document.getElementById(ids[s2]); if(el) secs.push(el); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      for(var i=0;i<entries.length;i++){ if(entries[i].isIntersecting) setActive(entries[i].target.id); }
+    },{rootMargin:'-45% 0px -50% 0px', threshold:0});
+    for(var o=0;o<secs.length;o++){ io.observe(secs[o]); }
+  }
+})();
+</script>
+
+</body>
+</html>
