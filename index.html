@@ -84,8 +84,10 @@
     border-bottom:1px solid var(--line);
   }
   .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
-  .brand{font-family:var(--serif);font-weight:600;font-size:1.12rem;color:var(--ink);letter-spacing:-.01em;text-decoration:none}
-  .brand span{color:var(--slate);font-weight:500}
+  .brand{display:flex;flex-direction:column;justify-content:center;gap:1px;line-height:1.14;text-decoration:none;padding:5px 0}
+  .brand .brand-name{font-family:var(--serif);font-weight:600;font-size:1.1rem;color:var(--ink);letter-spacing:-.01em}
+  .brand .brand-title{color:var(--slate);font-weight:500;font-size:.73rem;letter-spacing:.01em}
+  .brand .brand-spec{color:var(--amber-ink);font-weight:600;font-size:.63rem;letter-spacing:.04em;text-transform:uppercase}
   .navlinks{display:flex;gap:30px;align-items:center}
   .navlinks a{position:relative;text-decoration:none;color:var(--slate);font-size:.95rem;font-weight:500;transition:color .18s}
   .navlinks a:hover{color:var(--ink)}
@@ -110,8 +112,9 @@
   @media(max-width:700px){
     .navlinks a:not(.nav-cta){display:none}
     .navlinks{gap:12px}
-    .brand{font-size:1.02rem;white-space:nowrap}
-    .brand span{display:none}
+    .brand{padding:0}
+    .brand .brand-name{font-size:1.04rem;white-space:nowrap}
+    .brand .brand-title,.brand .brand-spec{display:none}
     .nav-cta{white-space:nowrap;padding:7px 13px;font-size:.88rem}
   }
 
@@ -274,7 +277,11 @@
 
 <header class="nav">
   <div class="wrap">
-    <a href="#top" class="brand">Mohamed Traoré <span>· ISE</span></a>
+    <a href="#top" class="brand" data-i18n-aria="brand_aria" aria-label="Mohamed Traoré, accueil">
+      <span class="brand-name">Mohamed Traoré</span>
+      <span class="brand-title" data-i18n="brandTitle">Ingénieur Statisticien Économiste</span>
+      <span class="brand-spec" data-i18n="brandSpec">Évaluation d'impact | Économétrie | Visualisation de données</span>
+    </a>
     <nav class="navlinks" data-i18n-aria="nav_aria" aria-label="Navigation principale">
       <a href="#prestations" data-i18n="nav_services">Prestations</a>
       <a href="#projet" data-i18n="nav_project">Projet</a>
@@ -524,6 +531,9 @@
       lang_aria:"Choisir la langue",
       skip:"Aller au contenu",
       nav_services:"Prestations", nav_project:"Projet", nav_background:"Parcours", nav_contact:"Me contacter",
+      brand_aria:"Mohamed Traoré, accueil",
+      brandTitle:"Ingénieur Statisticien Économiste",
+      brandSpec:"Évaluation d'impact | Économétrie | Visualisation de données",
       eyebrow:"<b>Mohamed Traoré</b> - Ingénieur statisticien économiste (ISE), ENSAE Pierre Ndiaye, Dakar",
       hero_h1:"Je transforme des données brutes en décisions claires.",
       hero_lead:"Évaluation d'impact, économétrie et visualisation de données, au service des politiques publiques, des institutions et des organisations.",
@@ -580,6 +590,9 @@
       lang_aria:"Choose language",
       skip:"Skip to content",
       nav_services:"Services", nav_project:"Project", nav_background:"Background", nav_contact:"Contact",
+      brand_aria:"Mohamed Traoré, home",
+      brandTitle:"Statistician-Economist Engineer",
+      brandSpec:"Impact evaluation | Econometrics | Data visualization",
       eyebrow:"<b>Mohamed Traoré</b> - Statistician-economist engineer (ISE), ENSAE Pierre Ndiaye, Dakar",
       hero_h1:"I turn raw data into clear decisions.",
       hero_lead:"Impact evaluation, econometrics and data visualization, supporting public policy, institutions and organizations.",
