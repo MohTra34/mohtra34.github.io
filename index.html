@@ -198,6 +198,7 @@
   .panel .cap{color:var(--slate);font-size:.8rem;margin-top:14px;line-height:1.45}
   .link-strong{color:var(--blue);font-weight:600;text-decoration:none;border-bottom:2px solid var(--amber);padding-bottom:1px}
   .link-strong:hover{color:var(--ink)}
+  .feature + .feature{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
   @media(max-width:800px){.feature{grid-template-columns:1fr;gap:34px}}
 
   /* ---- parcours ---- */
@@ -282,7 +283,7 @@
     </a>
     <nav class="navlinks" data-i18n-aria="nav_aria" aria-label="Navigation principale">
       <a href="#prestations" data-i18n="nav_services">Prestations</a>
-      <a href="#projet" data-i18n="nav_project">Projet</a>
+      <a href="#projet" data-i18n="nav_project">Projets</a>
       <a href="#parcours" data-i18n="nav_background">Parcours</a>
       <div class="langsw" role="group" data-i18n-aria="lang_aria" aria-label="Choisir la langue">
         <button type="button" data-lang="fr" aria-pressed="true">FR</button>
@@ -407,6 +408,102 @@
           <p class="cap" data-i18n="panel_cap">Source : Banque mondiale (World Development Indicators). Sénégal : plus gros effort budgétaire de la région ; Nigéria : parmi les plus faibles au monde.</p>
         </div>
       </div>
+
+      <div class="feature">
+        <div>
+          <p class="tag-src" data-i18n="proj2_tag">Projet de démonstration - données publiques (UCI Online Retail)</p>
+          <h3 data-i18n="proj2_h3">Ventes e-commerce : 12 mois décortiqués</h3>
+          <p data-i18n="proj2_p">De 541 909 lignes brutes à 524 878 ventes valides, nettoyées sous R : chiffre d'affaires, saisonnalité, top produits, segmentation RFM et cohortes de rétention, réunis dans un tableau de bord autonome et filtrable.</p>
+          <p class="insight" data-i18n="proj2_insight">Effet Pareto net : les clients « Champions » ne pèsent que 25,8 % des clients identifiés, mais 65,8 % de leur chiffre d'affaires.</p>
+          <div class="techs">
+            <span class="tech">R</span><span class="tech">UCI Online Retail</span><span class="tech">RFM</span><span class="tech">Plotly</span>
+          </div>
+          <a href="dashboard-ecommerce.html" class="link-strong" data-i18n="proj_link">Voir le tableau de bord interactif</a>
+        </div>
+        <div class="panel">
+          <div class="ptitle" data-i18n="panel2_title">Clients « Champions » (RFM)</div>
+          <div class="psub" data-i18n="panel2_sub">part des clients identifiés vs part de leur CA</div>
+          <svg viewBox="0 0 640 232" role="img" data-i18n-aria="svg2_aria" aria-label="Part des clients « Champions » : 25,8 % des clients identifiés, 65,8 % de leur chiffre d'affaires.">
+            <g stroke="#E3E7EB" stroke-width="1">
+              <line x1="112" y1="18" x2="112" y2="186"></line>
+              <line x1="224" y1="18" x2="224" y2="186"></line>
+              <line x1="336" y1="18" x2="336" y2="186"></line>
+              <line x1="448" y1="18" x2="448" y2="186"></line>
+              <line x1="560" y1="18" x2="560" y2="186"></line>
+            </g>
+            <g font-family="Public Sans,sans-serif" font-size="11" fill="#9aa6ae">
+              <text x="112" y="204" text-anchor="middle">0</text>
+              <text x="224" y="204" text-anchor="middle">25</text>
+              <text x="336" y="204" text-anchor="middle">50</text>
+              <text x="448" y="204" text-anchor="middle">75</text>
+              <text x="560" y="204" text-anchor="middle">100</text>
+              <text x="636" y="204" text-anchor="end" fill="#5A6872">%</text>
+            </g>
+            <g font-family="Public Sans,sans-serif" font-size="14" fill="#0E2A3B" font-weight="500" text-anchor="end">
+              <text x="100" y="76" data-i18n="svg2_c1">Clients</text>
+              <text x="100" y="148" data-i18n="svg2_c2">CA</text>
+            </g>
+            <rect x="112" y="50" width="115.6" height="42" rx="3" fill="#124E78"></rect>
+            <rect x="112" y="122" width="294.8" height="42" rx="3" fill="#C0892F"></rect>
+            <g font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#0E2A3B">
+              <text x="236" y="76">25,8 %</text>
+              <text x="415" y="148">65,8 %</text>
+            </g>
+          </svg>
+          <p class="cap" data-i18n="panel2_cap">Source : UCI « Online Retail » (2010-2011). Segmentation RFM sur 4 338 clients identifiés ; les 25,2 % de lignes sans client sont exclues du RFM.</p>
+        </div>
+      </div>
+
+      <div class="feature">
+        <div>
+          <p class="tag-src" data-i18n="proj3_tag">Projet de démonstration - données publiques (Global Findex, Banque mondiale)</p>
+          <h3 data-i18n="proj3_h3">Inclusion financière dans l'UEMOA</h3>
+          <p data-i18n="proj3_p">Huit pays de la zone BCEAO, de 2011 à 2021 : collecte en R via l'API de la Banque mondiale, contrôle qualité, puis un tableau de bord filtrable par pays. Il mesure la possession de compte, le mobile money et les paiements numériques - et révèle qui reste exclu : femmes, plus pauvres, moins diplômés.</p>
+          <p class="insight" data-i18n="proj3_insight">En dix ans, la possession d'un compte bondit de 5,8 % à 56,0 % au Sénégal, portée par le mobile money - l'un des rattrapages les plus rapides de la région.</p>
+          <div class="techs">
+            <span class="tech">R</span><span class="tech">Global Findex</span><span class="tech">WDI API</span><span class="tech">Plotly</span>
+          </div>
+          <a href="dashboard-inclusion.html" class="link-strong" data-i18n="proj_link">Voir le tableau de bord interactif</a>
+        </div>
+        <div class="panel">
+          <div class="ptitle" data-i18n="panel3_title">Possession d'un compte - Sénégal</div>
+          <div class="psub" data-i18n="panel3_sub">% des adultes (15 ans +), vagues Findex</div>
+          <svg viewBox="0 0 640 232" role="img" data-i18n-aria="svg3_aria" aria-label="Possession d'un compte au Sénégal : 5,8 % en 2011, 15,4 % en 2014, 42,3 % en 2017, 56,0 % en 2021.">
+            <g stroke="#E3E7EB" stroke-width="1">
+              <line x1="72" y1="30" x2="600" y2="30"></line>
+              <line x1="72" y1="80" x2="600" y2="80"></line>
+              <line x1="72" y1="130" x2="600" y2="130"></line>
+              <line x1="72" y1="180" x2="600" y2="180"></line>
+            </g>
+            <g font-family="Public Sans,sans-serif" font-size="11" fill="#9aa6ae" text-anchor="end">
+              <text x="62" y="34">60</text>
+              <text x="62" y="84">40</text>
+              <text x="62" y="134">20</text>
+              <text x="62" y="184">0</text>
+            </g>
+            <path d="M100 165.5 L253 141.5 L407 74.3 L560 40 L560 180 L100 180 Z" fill="#124E78" fill-opacity="0.08"></path>
+            <path d="M100 165.5 L253 141.5 L407 74.3 L560 40" fill="none" stroke="#124E78" stroke-width="2.6"></path>
+            <g fill="#124E78">
+              <circle cx="100" cy="165.5" r="4"></circle>
+              <circle cx="253" cy="141.5" r="4"></circle>
+              <circle cx="407" cy="74.3" r="4"></circle>
+            </g>
+            <circle cx="560" cy="40" r="5" fill="#C0892F"></circle>
+            <g font-family="Public Sans,sans-serif" font-weight="700" fill="#0E2A3B" font-size="13">
+              <text x="100" y="158" text-anchor="middle">5,8 %</text>
+              <text x="407" y="66" text-anchor="middle">42,3 %</text>
+              <text x="560" y="32" text-anchor="end">56,0 %</text>
+            </g>
+            <g font-family="Public Sans,sans-serif" font-size="11" fill="#5A6872" text-anchor="middle">
+              <text x="100" y="200">2011</text>
+              <text x="253" y="200">2014</text>
+              <text x="407" y="200">2017</text>
+              <text x="560" y="200">2021</text>
+            </g>
+          </svg>
+          <p class="cap" data-i18n="panel3_cap">Source : Global Findex (Banque mondiale). Niger : dernier point 2017 ; Guinée-Bissau non couverte (affichées « n.d. » dans le tableau de bord).</p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -526,7 +623,7 @@
       nav_aria:"Navigation principale",
       lang_aria:"Choisir la langue",
       skip:"Aller au contenu",
-      nav_services:"Prestations", nav_project:"Projet", nav_background:"Parcours", nav_contact:"Me contacter",
+      nav_services:"Prestations", nav_project:"Projets", nav_background:"Parcours", nav_contact:"Me contacter",
       brand_aria:"Mohamed Traoré, accueil",
       brandTitle:"Ingénieur Statisticien Économiste",
       brandSpec:"Évaluation d'impact | Économétrie | Visualisation de données",
@@ -561,6 +658,23 @@
       svg_aria:"Dépense publique d'éducation en pourcentage du PIB en 2023 : Sénégal 6,2 %, Niger 4,1 %, Nigéria 0,3 %.",
       svg_norme:"norme 4-6 %", svg_gdp:"% du PIB", svg_c1:"Sénégal", svg_c2:"Niger", svg_c3:"Nigéria",
       panel_cap:"Source : Banque mondiale (World Development Indicators). Sénégal : plus gros effort budgétaire de la région ; Nigéria : parmi les plus faibles au monde.",
+      proj2_tag:"Projet de démonstration - données publiques (UCI Online Retail)",
+      proj2_h3:"Ventes e-commerce : 12 mois décortiqués",
+      proj2_p:"De 541 909 lignes brutes à 524 878 ventes valides, nettoyées sous R : chiffre d'affaires, saisonnalité, top produits, segmentation RFM et cohortes de rétention, réunis dans un tableau de bord autonome et filtrable.",
+      proj2_insight:"Effet Pareto net : les clients « Champions » ne pèsent que 25,8 % des clients identifiés, mais 65,8 % de leur chiffre d'affaires.",
+      panel2_title:"Clients « Champions » (RFM)",
+      panel2_sub:"part des clients identifiés vs part de leur CA",
+      svg2_aria:"Part des clients « Champions » : 25,8 % des clients identifiés, 65,8 % de leur chiffre d'affaires.",
+      svg2_c1:"Clients", svg2_c2:"CA",
+      panel2_cap:"Source : UCI « Online Retail » (2010-2011). Segmentation RFM sur 4 338 clients identifiés ; les 25,2 % de lignes sans client sont exclues du RFM.",
+      proj3_tag:"Projet de démonstration - données publiques (Global Findex, Banque mondiale)",
+      proj3_h3:"Inclusion financière dans l'UEMOA",
+      proj3_p:"Huit pays de la zone BCEAO, de 2011 à 2021 : collecte en R via l'API de la Banque mondiale, contrôle qualité, puis un tableau de bord filtrable par pays. Il mesure la possession de compte, le mobile money et les paiements numériques - et révèle qui reste exclu : femmes, plus pauvres, moins diplômés.",
+      proj3_insight:"En dix ans, la possession d'un compte bondit de 5,8 % à 56,0 % au Sénégal, portée par le mobile money - l'un des rattrapages les plus rapides de la région.",
+      panel3_title:"Possession d'un compte - Sénégal",
+      panel3_sub:"% des adultes (15 ans +), vagues Findex",
+      svg3_aria:"Possession d'un compte au Sénégal : 5,8 % en 2011, 15,4 % en 2014, 42,3 % en 2017, 56,0 % en 2021.",
+      panel3_cap:"Source : Global Findex (Banque mondiale). Niger : dernier point 2017 ; Guinée-Bissau non couverte (affichées « n.d. » dans le tableau de bord).",
       parc_h2:"Parcours",
       tl1_h3:"Statistique & évaluation d'impact",
       tl1_p:"Construction et harmonisation d'une base d'enquête EHCVM (deux éditions, ~130 000 individus). Évaluation causale par méthodes quasi-expérimentales et effets fixes, mesure de l'inégalité des chances par machine learning (forêt aléatoire, décomposition de Shapley).",
@@ -583,7 +697,7 @@
       nav_aria:"Main navigation",
       lang_aria:"Choose language",
       skip:"Skip to content",
-      nav_services:"Services", nav_project:"Project", nav_background:"Background", nav_contact:"Contact",
+      nav_services:"Services", nav_project:"Projects", nav_background:"Background", nav_contact:"Contact",
       brand_aria:"Mohamed Traoré, home",
       brandTitle:"Statistician-Economist Engineer",
       brandSpec:"Impact evaluation | Econometrics | Data visualization",
@@ -618,6 +732,23 @@
       svg_aria:"Public spending on education as a percentage of GDP in 2023: Senegal 6,2%, Niger 4,1%, Nigeria 0,3%.",
       svg_norme:"4-6% benchmark", svg_gdp:"% of GDP", svg_c1:"Senegal", svg_c2:"Niger", svg_c3:"Nigeria",
       panel_cap:"Source: World Bank (World Development Indicators). Senegal: the region's largest budget effort; Nigeria: among the lowest in the world.",
+      proj2_tag:"Demonstration project - public data (UCI Online Retail)",
+      proj2_h3:"E-commerce sales: 12 months unpacked",
+      proj2_p:"From 541,909 raw rows to 524,878 valid sales, cleaned in R: revenue, seasonality, top products, RFM segmentation and retention cohorts, brought together in a standalone, filterable dashboard.",
+      proj2_insight:"A clear Pareto effect: 'Champion' customers are only 25.8% of identified customers but 65.8% of their revenue.",
+      panel2_title:"'Champion' customers (RFM)",
+      panel2_sub:"share of identified customers vs share of their revenue",
+      svg2_aria:"Share of 'Champion' customers: 25.8% of identified customers, 65.8% of their revenue.",
+      svg2_c1:"Customers", svg2_c2:"Revenue",
+      panel2_cap:"Source: UCI 'Online Retail' (2010-2011). RFM segmentation on 4,338 identified customers; the 25.2% of rows without a customer ID are excluded from RFM.",
+      proj3_tag:"Demonstration project - public data (Global Findex, World Bank)",
+      proj3_h3:"Financial inclusion in the WAEMU",
+      proj3_p:"Eight countries of the WAEMU (BCEAO zone), 2011-2021: collected in R via the World Bank API, quality-checked, then a dashboard filterable by country. It tracks account ownership, mobile money and digital payments - and reveals who stays excluded: women, the poorest, the least educated.",
+      proj3_insight:"In a decade, account ownership jumped from 5.8% to 56.0% in Senegal, driven by mobile money - one of the fastest catch-ups in the region.",
+      panel3_title:"Account ownership - Senegal",
+      panel3_sub:"% of adults (15+), Findex waves",
+      svg3_aria:"Account ownership in Senegal: 5.8% in 2011, 15.4% in 2014, 42.3% in 2017, 56.0% in 2021.",
+      panel3_cap:"Source: Global Findex (World Bank). Niger: last point 2017; Guinea-Bissau not surveyed (shown as 'n.d.' in the dashboard).",
       parc_h2:"Background",
       tl1_h3:"Statistics & impact evaluation",
       tl1_p:"Building and harmonizing an EHCVM survey dataset (two editions, ~130 000 individuals). Causal evaluation using quasi-experimental methods and fixed effects, measuring inequality of opportunity with machine learning (random forest, Shapley decomposition).",
