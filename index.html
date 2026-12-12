@@ -201,6 +201,13 @@
   .feature + .feature{margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
   @media(max-width:800px){.feature{grid-template-columns:1fr;gap:34px}}
 
+  /* ---- sous-groupes de projets ---- */
+  .proj-group-head{max-width:64ch;margin-bottom:46px}
+  .proj-group-head:not(:first-of-type){margin-top:74px;border-top:1px solid var(--line);padding-top:58px}
+  .proj-group-head .gk{font-family:var(--sans);color:var(--amber-ink);font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:11px}
+  .proj-group-head h3{font-size:clamp(1.45rem,2.9vw,1.95rem);line-height:1.12}
+  .proj-group-head p{color:var(--slate);margin-top:14px;font-size:1.05rem}
+
   /* ---- parcours ---- */
   .timeline{display:grid;gap:0;max-width:820px}
   .tl{display:grid;grid-template-columns:150px 1fr;gap:28px;padding:26px 0;border-top:1px solid var(--line)}
@@ -353,9 +360,172 @@
     </div>
   </section>
 
-  <!-- PROJET PHARE -->
+  <!-- PROJETS -->
   <section class="section" id="projet">
     <div class="wrap">
+      <div class="sec-head">
+        <h2 data-i18n="projsec_h2">Projets de démonstration</h2>
+        <p data-i18n="projsec_p">Six analyses menées de bout en bout sur données publiques, de la collecte au livrable. Chaque chiffre affiché est recalculé par script et vérifié, les limites sont écrites noir sur blanc.</p>
+      </div>
+
+      <!-- GROUPE 1 : ÉVALUATION D'IMPACT -->
+      <div class="proj-group-head">
+        <div class="gk" data-i18n="pg1_k">Évaluation d'impact</div>
+        <h3 data-i18n="pg1_h3">Trois méthodes, trois terrains</h3>
+        <p data-i18n="pg1_p">Mesurer l'effet propre d'une politique, une fois retiré ce qui se serait produit sans elle. Appariement, double différence et contrôle synthétique, chacun sur le jeu de données où il donne le meilleur.</p>
+      </div>
+
+      <!-- Projet : appariement sur score de propension -->
+      <div class="feature">
+        <div>
+          <p class="tag-src" data-i18n="projP_tag">Projet de démonstration - données publiques (LaLonde, National Supported Work)</p>
+          <h3 data-i18n="projP_h3">Évaluer une formation à l'emploi sans biais de sélection</h3>
+          <p data-i18n="projP_p">Le programme NSW formait des personnes très éloignées de l'emploi. Les comparer brutalement aux non-bénéficiaires donne un effet négatif de 635 $ sur le revenu de 1978, car les deux groupes n'ont rien de comparable au départ. Après appariement sur score de propension (plus proche voisin, caliper de 0,1), l'effet estimé passe à +1 835 $.</p>
+          <p class="insight" data-i18n="projP_insight">Le déséquilibre initial entre les deux groupes chute de 1,88 à 0,09 écart-type. Rendre les groupes comparables fait basculer la conclusion, d'un effet négatif à près de 1 835 $ de revenu annuel gagné.</p>
+          <div class="techs">
+            <span class="tech">R</span><span class="tech">MatchIt</span><span class="tech">cobalt</span><span class="tech" data-i18n="techP3">Score de propension</span>
+          </div>
+          <a href="dashboard-appariement.html" class="link-strong" data-i18n="proj_link">Voir le tableau de bord interactif</a>
+        </div>
+        <div class="panel">
+          <div class="ptitle" data-i18n="panelP_title">Effet estimé sur le revenu de 1978</div>
+          <div class="psub" data-i18n="panelP_sub">comparaison brute vs après appariement, en dollars</div>
+          <svg viewBox="0 0 640 232" role="img" data-i18n-aria="svgP_aria" aria-label="Effet estimé de la formation sur le revenu de 1978, comparaison brute -635 dollars, après appariement +1 835 dollars.">
+            <g stroke="#E3E7EB" stroke-width="1">
+              <line x1="96" y1="28" x2="96" y2="180"></line>
+              <line x1="405.3" y1="28" x2="405.3" y2="180"></line>
+              <line x1="560" y1="28" x2="560" y2="180"></line>
+            </g>
+            <line x1="250.7" y1="24" x2="250.7" y2="184" stroke="#5A6872" stroke-width="1.4"></line>
+            <!-- barres : brut (négatif) et apparié (positif) -->
+            <rect x="152.5" y="60" width="98.2" height="30" rx="3" fill="#7E97A9"></rect>
+            <rect x="250.7" y="128" width="283.8" height="30" rx="3" fill="#C0892F"></rect>
+            <g font-family="Public Sans,sans-serif" font-size="13" font-weight="600" fill="#0E2A3B">
+              <text x="96" y="52" data-i18n="svgP_cat1">Comparaison brute</text>
+              <text x="96" y="120" data-i18n="svgP_cat2">Après appariement</text>
+            </g>
+            <text x="146" y="81" text-anchor="end" font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#5A6872">-635 $</text>
+            <text x="542" y="149" text-anchor="start" font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#0E2A3B">+1 835 $</text>
+            <g font-family="Public Sans,sans-serif" font-size="11" fill="#9aa6ae" text-anchor="middle">
+              <text x="96" y="200">-1000</text>
+              <text x="250.7" y="200">0</text>
+              <text x="405.3" y="200">+1000</text>
+              <text x="560" y="200">+2000</text>
+              <text x="636" y="200" text-anchor="end" fill="#5A6872">$</text>
+            </g>
+          </svg>
+          <p class="cap" data-i18n="panelP_cap">Source, LaLonde (package MatchIt). 185 bénéficiaires, 111 retenus après appariement. L'écart-type reste large, l'intervalle de confiance est donné dans le tableau de bord.</p>
+        </div>
+      </div>
+
+      <!-- Projet : double différence -->
+      <div class="feature">
+        <div>
+          <p class="tag-src" data-i18n="projD_tag">Projet de démonstration - données publiques (organ_donations, package causaldata)</p>
+          <h3 data-i18n="projD_h3">Choix actif et don d'organes, l'effet d'une réforme</h3>
+          <p data-i18n="projD_p">À partir du troisième trimestre 2011, la Californie adopte le « choix actif » au renouvellement du permis de conduire. Une double différence (effets fixes État et trimestre, 27 États sur six trimestres) compare son évolution à celle des États témoins. L'inscription au don d'organes recule de 2,25 points par rapport aux témoins (intervalle à 95 %, de -3,45 à -1,04), un effet significatif mais à contre-courant de l'intention affichée.</p>
+          <p class="insight" data-i18n="projD_insight">Là où les témoins progressent un peu (44,5 à 45,9 %), la Californie recule (27,1 à 26,3 %). Un seul État traité rend l'inférence fragile, c'est dit clairement dans le tableau de bord.</p>
+          <div class="techs">
+            <span class="tech">R</span><span class="tech">fixest</span><span class="tech" data-i18n="techD3">Double différence</span><span class="tech" data-i18n="techD4">Effets fixes</span>
+          </div>
+          <a href="dashboard-did.html" class="link-strong" data-i18n="proj_link">Voir le tableau de bord interactif</a>
+        </div>
+        <div class="panel">
+          <div class="ptitle" data-i18n="panelD_title">Taux d'inscription au don d'organes</div>
+          <div class="psub" data-i18n="panelD_sub">Californie vs moyenne des témoins, avant et après la réforme</div>
+          <svg viewBox="0 0 640 232" role="img" data-i18n-aria="svgD_aria" aria-label="Taux d'inscription au don d'organes. Témoins de 44,5 à 45,9 %. Californie de 27,1 à 26,3 % après la réforme du choix actif.">
+            <g stroke="#E3E7EB" stroke-width="1">
+              <line x1="96" y1="24" x2="560" y2="24"></line>
+              <line x1="96" y1="102" x2="560" y2="102"></line>
+              <line x1="96" y1="180" x2="560" y2="180"></line>
+            </g>
+            <g font-family="Public Sans,sans-serif" font-size="11" fill="#9aa6ae" text-anchor="end">
+              <text x="86" y="28">50</text>
+              <text x="86" y="106">25</text>
+              <text x="86" y="184">0</text>
+            </g>
+            <!-- repère réforme -->
+            <line x1="340" y1="26" x2="340" y2="180" stroke="#C0892F" stroke-width="1.3" stroke-dasharray="4 4"></line>
+            <text x="340" y="16" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="11" font-weight="600" fill="#8A6420" data-i18n="svgD_reform">Réforme (T3 2011)</text>
+            <!-- témoins -->
+            <path d="M175 41.2 L505 36.8" fill="none" stroke="#7E97A9" stroke-width="2.6"></path>
+            <circle cx="175" cy="41.2" r="4" fill="#7E97A9"></circle>
+            <circle cx="505" cy="36.8" r="4" fill="#7E97A9"></circle>
+            <!-- californie -->
+            <path d="M175 95.5 L505 97.9" fill="none" stroke="#124E78" stroke-width="2.6"></path>
+            <circle cx="175" cy="95.5" r="4" fill="#124E78"></circle>
+            <circle cx="505" cy="97.9" r="5" fill="#C0892F"></circle>
+            <g font-family="Public Sans,sans-serif" font-size="12" font-weight="700" fill="#5A6872" text-anchor="middle">
+              <text x="175" y="34">44,5</text>
+              <text x="505" y="28">45,9</text>
+            </g>
+            <g font-family="Public Sans,sans-serif" font-size="12" font-weight="700" fill="#124E78" text-anchor="middle">
+              <text x="175" y="89">27,1</text>
+              <text x="505" y="114">26,3</text>
+            </g>
+            <text x="512" y="40" text-anchor="start" font-family="Public Sans,sans-serif" font-size="12" font-weight="600" fill="#5A6872" data-i18n="svgD_s1">Témoins</text>
+            <text x="512" y="101" text-anchor="start" font-family="Public Sans,sans-serif" font-size="12" font-weight="600" fill="#124E78" data-i18n="svgD_s2">Californie</text>
+            <g font-family="Public Sans,sans-serif" font-size="11" fill="#5A6872" text-anchor="middle">
+              <text x="175" y="200" data-i18n="svgD_before">Avant</text>
+              <text x="505" y="200" data-i18n="svgD_after">Après</text>
+            </g>
+          </svg>
+          <p class="cap" data-i18n="panelD_cap">Source, causaldata (organ_donations). Double différence 2×2, (26,3 - 27,1) - (45,9 - 44,5) ≈ -2,2 points. L'estimation sur les six trimestres donne -2,25 points.</p>
+        </div>
+      </div>
+
+      <!-- Projet : contrôle synthétique -->
+      <div class="feature">
+        <div>
+          <p class="tag-src" data-i18n="projS_tag">Projet de démonstration - données publiques (smoking / Proposition 99, package tidysynth)</p>
+          <h3 data-i18n="projS_h3">Contrôle synthétique, l'effet de la taxe tabac Proposition 99</h3>
+          <p data-i18n="projS_p">En 1988, la Californie instaure une forte taxe sur le tabac. Faute de contrefactuel observable, une « Californie synthétique » est reconstruite à partir d'un mélange d'États comparables (Utah, Nevada, Montana, Colorado, Connecticut). En 2000, la vraie Californie vend 41,6 paquets par habitant contre 67 pour sa jumelle, soit 25,4 paquets de moins, environ 38 %.</p>
+          <p class="insight" data-i18n="projS_insight">L'écart ne doit rien au hasard. Sur 39 États passés en placebo, la Californie affiche le plus fort décrochage, au rang 1 (p = 0,026).</p>
+          <div class="techs">
+            <span class="tech">R</span><span class="tech">tidysynth</span><span class="tech" data-i18n="techS3">Contrôle synthétique</span><span class="tech" data-i18n="techS4">Inférence placebo</span>
+          </div>
+          <a href="dashboard-synthetique.html" class="link-strong" data-i18n="proj_link">Voir le tableau de bord interactif</a>
+        </div>
+        <div class="panel">
+          <div class="ptitle" data-i18n="panelS_title">Ventes de cigarettes par habitant</div>
+          <div class="psub" data-i18n="panelS_sub">Californie réelle vs synthétique, paquets en 2000</div>
+          <svg viewBox="0 0 640 232" role="img" data-i18n-aria="svgS_aria" aria-label="Ventes de cigarettes par habitant en 2000, Californie réelle 41,6 paquets, Californie synthétique 67 paquets, écart de 25,4 paquets.">
+            <g stroke="#E3E7EB" stroke-width="1">
+              <line x1="150" y1="28" x2="150" y2="170"></line>
+              <line x1="262.5" y1="28" x2="262.5" y2="170"></line>
+              <line x1="375" y1="28" x2="375" y2="170"></line>
+              <line x1="487.5" y1="28" x2="487.5" y2="170"></line>
+              <line x1="600" y1="28" x2="600" y2="170"></line>
+            </g>
+            <rect x="150" y="58" width="234" height="34" rx="3" fill="#124E78"></rect>
+            <rect x="150" y="118" width="376.9" height="34" rx="3" fill="#C0892F"></rect>
+            <g font-family="Public Sans,sans-serif" font-size="13" font-weight="600" fill="#0E2A3B">
+              <text x="150" y="50" data-i18n="svgS_cat1">Californie réelle</text>
+              <text x="150" y="110" data-i18n="svgS_cat2">Californie synthétique</text>
+            </g>
+            <text x="392" y="80" text-anchor="start" font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#124E78">41,6</text>
+            <text x="535" y="140" text-anchor="start" font-family="Public Sans,sans-serif" font-size="14" font-weight="700" fill="#8A6420">67,0</text>
+            <text x="600" y="44" text-anchor="end" font-family="Public Sans,sans-serif" font-size="12" font-weight="600" fill="#8A6420" data-i18n="svgS_gap">écart -25,4 paquets</text>
+            <g font-family="Public Sans,sans-serif" font-size="11" fill="#9aa6ae" text-anchor="middle">
+              <text x="150" y="186">0</text>
+              <text x="262.5" y="186">20</text>
+              <text x="375" y="186">40</text>
+              <text x="487.5" y="186">60</text>
+              <text x="600" y="186">80</text>
+            </g>
+            <text x="375" y="208" text-anchor="middle" font-family="Public Sans,sans-serif" font-size="10.5" fill="#5A6872" data-i18n="svgS_unit">paquets par habitant</text>
+          </svg>
+          <p class="cap" data-i18n="panelS_cap">Source, smoking (package tidysynth). Les deux trajectoires partent ensemble vers 90 paquets en 1988, le tableau de bord montre toutes les années de 1970 à 2000.</p>
+        </div>
+      </div>
+
+      <!-- GROUPE 2 : TABLEAUX DE BORD -->
+      <div class="proj-group-head">
+        <div class="gk" data-i18n="pg2_k">Visualisation de données</div>
+        <h3 data-i18n="pg2_h3">Tableaux de bord &amp; valorisation d'enquêtes</h3>
+        <p data-i18n="pg2_p">Transformer des données brutes en pages de lecture rapide, filtrables et reproductibles.</p>
+      </div>
+
       <div class="feature">
         <div>
           <p class="tag-src" data-i18n="proj_tag">Projet de démonstration - données publiques (Banque mondiale)</p>
@@ -648,6 +818,44 @@
       o3_d1:"Modélisation (DID, variables instrumentales, matching, effets fixes, ML), script R/Stata commenté, tableaux et note d'interprétation.",
       o3_d2:"Chercheurs, doctorants, consultants et bureaux d'études.",
       dt_liv:"Livrable", dt_qui:"Pour qui",
+      projsec_h2:"Projets de démonstration",
+      projsec_p:"Six analyses menées de bout en bout sur données publiques, de la collecte au livrable. Chaque chiffre affiché est recalculé par script et vérifié, les limites sont écrites noir sur blanc.",
+      pg1_k:"Évaluation d'impact",
+      pg1_h3:"Trois méthodes, trois terrains",
+      pg1_p:"Mesurer l'effet propre d'une politique, une fois retiré ce qui se serait produit sans elle. Appariement, double différence et contrôle synthétique, chacun sur le jeu de données où il donne le meilleur.",
+      pg2_k:"Visualisation de données",
+      pg2_h3:"Tableaux de bord & valorisation d'enquêtes",
+      pg2_p:"Transformer des données brutes en pages de lecture rapide, filtrables et reproductibles.",
+      projP_tag:"Projet de démonstration - données publiques (LaLonde, National Supported Work)",
+      projP_h3:"Évaluer une formation à l'emploi sans biais de sélection",
+      projP_p:"Le programme NSW formait des personnes très éloignées de l'emploi. Les comparer brutalement aux non-bénéficiaires donne un effet négatif de 635 $ sur le revenu de 1978, car les deux groupes n'ont rien de comparable au départ. Après appariement sur score de propension (plus proche voisin, caliper de 0,1), l'effet estimé passe à +1 835 $.",
+      projP_insight:"Le déséquilibre initial entre les deux groupes chute de 1,88 à 0,09 écart-type. Rendre les groupes comparables fait basculer la conclusion, d'un effet négatif à près de 1 835 $ de revenu annuel gagné.",
+      techP3:"Score de propension",
+      panelP_title:"Effet estimé sur le revenu de 1978",
+      panelP_sub:"comparaison brute vs après appariement, en dollars",
+      svgP_aria:"Effet estimé de la formation sur le revenu de 1978, comparaison brute -635 dollars, après appariement +1 835 dollars.",
+      svgP_cat1:"Comparaison brute", svgP_cat2:"Après appariement",
+      panelP_cap:"Source, LaLonde (package MatchIt). 185 bénéficiaires, 111 retenus après appariement. L'écart-type reste large, l'intervalle de confiance est donné dans le tableau de bord.",
+      projD_tag:"Projet de démonstration - données publiques (organ_donations, package causaldata)",
+      projD_h3:"Choix actif et don d'organes, l'effet d'une réforme",
+      projD_p:"À partir du troisième trimestre 2011, la Californie adopte le « choix actif » au renouvellement du permis de conduire. Une double différence (effets fixes État et trimestre, 27 États sur six trimestres) compare son évolution à celle des États témoins. L'inscription au don d'organes recule de 2,25 points par rapport aux témoins (intervalle à 95 %, de -3,45 à -1,04), un effet significatif mais à contre-courant de l'intention affichée.",
+      projD_insight:"Là où les témoins progressent un peu (44,5 à 45,9 %), la Californie recule (27,1 à 26,3 %). Un seul État traité rend l'inférence fragile, c'est dit clairement dans le tableau de bord.",
+      techD3:"Double différence", techD4:"Effets fixes",
+      panelD_title:"Taux d'inscription au don d'organes",
+      panelD_sub:"Californie vs moyenne des témoins, avant et après la réforme",
+      svgD_aria:"Taux d'inscription au don d'organes. Témoins de 44,5 à 45,9 %. Californie de 27,1 à 26,3 % après la réforme du choix actif.",
+      svgD_reform:"Réforme (T3 2011)", svgD_s1:"Témoins", svgD_s2:"Californie", svgD_before:"Avant", svgD_after:"Après",
+      panelD_cap:"Source, causaldata (organ_donations). Double différence 2×2, (26,3 - 27,1) - (45,9 - 44,5) ≈ -2,2 points. L'estimation sur les six trimestres donne -2,25 points.",
+      projS_tag:"Projet de démonstration - données publiques (smoking / Proposition 99, package tidysynth)",
+      projS_h3:"Contrôle synthétique, l'effet de la taxe tabac Proposition 99",
+      projS_p:"En 1988, la Californie instaure une forte taxe sur le tabac. Faute de contrefactuel observable, une « Californie synthétique » est reconstruite à partir d'un mélange d'États comparables (Utah, Nevada, Montana, Colorado, Connecticut). En 2000, la vraie Californie vend 41,6 paquets par habitant contre 67 pour sa jumelle, soit 25,4 paquets de moins, environ 38 %.",
+      projS_insight:"L'écart ne doit rien au hasard. Sur 39 États passés en placebo, la Californie affiche le plus fort décrochage, au rang 1 (p = 0,026).",
+      techS3:"Contrôle synthétique", techS4:"Inférence placebo",
+      panelS_title:"Ventes de cigarettes par habitant",
+      panelS_sub:"Californie réelle vs synthétique, paquets en 2000",
+      svgS_aria:"Ventes de cigarettes par habitant en 2000, Californie réelle 41,6 paquets, Californie synthétique 67 paquets, écart de 25,4 paquets.",
+      svgS_cat1:"Californie réelle", svgS_cat2:"Californie synthétique", svgS_gap:"écart -25,4 paquets", svgS_unit:"paquets par habitant",
+      panelS_cap:"Source, smoking (package tidysynth). Les deux trajectoires partent ensemble vers 90 paquets en 1988, le tableau de bord montre toutes les années de 1970 à 2000.",
       proj_tag:"Projet de démonstration - données publiques (Banque mondiale)",
       proj_h3:"Éducation & économie en Afrique de l'Ouest",
       proj_p:"Un tableau de bord qui croise la dépense publique d'éducation et les résultats scolaires de 10 pays, de 2000 à 2023. De la collecte (script R reproductible) au nettoyage, jusqu'à une page de lecture en 30 secondes.",
@@ -722,6 +930,44 @@
       o3_d1:"Modeling (DID, instrumental variables, matching, fixed effects, ML), commented R/Stata script, tables and an interpretation note.",
       o3_d2:"Researchers, PhD students, consultants and research offices.",
       dt_liv:"Deliverable", dt_qui:"For whom",
+      projsec_h2:"Demonstration projects",
+      projsec_p:"Six end-to-end analyses on public data, from collection to deliverable. Every figure shown is recomputed by script and verified, and the limitations are stated plainly.",
+      pg1_k:"Impact evaluation",
+      pg1_h3:"Three methods, three fields",
+      pg1_p:"Measuring the true effect of a policy, once you strip out what would have happened anyway. Matching, difference-in-differences and synthetic control, each on the dataset where it fits best.",
+      pg2_k:"Data visualization",
+      pg2_h3:"Dashboards & survey analysis",
+      pg2_p:"Turning raw data into fast-reading, filterable, reproducible pages.",
+      projP_tag:"Demonstration project - public data (LaLonde, National Supported Work)",
+      projP_h3:"Evaluating a job-training program without selection bias",
+      projP_p:"The NSW program trained people far from the labor market. Comparing them naively with non-participants gives a negative effect of $635 on 1978 earnings, because the two groups are nothing alike to begin with. After propensity-score matching (nearest neighbor, caliper of 0.1), the estimated effect turns to +$1,835.",
+      projP_insight:"The initial imbalance between the two groups drops from 1.88 to 0.09 standard deviations. Making the groups comparable flips the conclusion, from a negative effect to nearly $1,835 of extra annual earnings.",
+      techP3:"Propensity score",
+      panelP_title:"Estimated effect on 1978 earnings",
+      panelP_sub:"raw comparison vs after matching, in dollars",
+      svgP_aria:"Estimated effect of the training on 1978 earnings, raw comparison -$635, after matching +$1,835.",
+      svgP_cat1:"Raw comparison", svgP_cat2:"After matching",
+      panelP_cap:"Source, LaLonde (MatchIt package). 185 participants, 111 kept after matching. The standard error stays wide, the confidence interval is given in the dashboard.",
+      projD_tag:"Demonstration project - public data (organ_donations, causaldata package)",
+      projD_h3:"Active choice and organ donation, the effect of a reform",
+      projD_p:"From the third quarter of 2011, California switched to 'active choice' at driver's-license renewal. A difference-in-differences model (state and quarter fixed effects, 27 states over six quarters) compares its trend with that of control states. Organ-donation registration falls by 2.25 points relative to controls (95% interval, from -3.45 to -1.04), a significant effect but one running against the policy's intent.",
+      projD_insight:"Where controls edge up (44.5 to 45.9%), California declines (27.1 to 26.3%). A single treated state makes inference fragile, and the dashboard says so plainly.",
+      techD3:"Difference-in-differences", techD4:"Fixed effects",
+      panelD_title:"Organ-donation registration rate",
+      panelD_sub:"California vs mean of control states, before and after the reform",
+      svgD_aria:"Organ-donation registration rate. Controls from 44.5 to 45.9%. California from 27.1 to 26.3% after the active-choice reform.",
+      svgD_reform:"Reform (Q3 2011)", svgD_s1:"Controls", svgD_s2:"California", svgD_before:"Before", svgD_after:"After",
+      panelD_cap:"Source, causaldata (organ_donations). 2x2 difference-in-differences, (26.3 - 27.1) - (45.9 - 44.5) ≈ -2.2 points. The estimate over the six quarters gives -2.25 points.",
+      projS_tag:"Demonstration project - public data (smoking / Proposition 99, tidysynth package)",
+      projS_h3:"Synthetic control, the effect of the Proposition 99 tobacco tax",
+      projS_p:"In 1988, California introduced a steep tobacco tax. With no observable counterfactual, a 'synthetic California' is rebuilt from a mix of comparable states (Utah, Nevada, Montana, Colorado, Connecticut). By 2000, the real California sells 41.6 packs per capita against 67 for its twin, that is 25.4 packs fewer, about 38%.",
+      projS_insight:"The gap is no fluke. Across 39 states run as placebos, California shows the largest drop, ranked 1st (p = 0.026).",
+      techS3:"Synthetic control", techS4:"Placebo inference",
+      panelS_title:"Cigarette sales per capita",
+      panelS_sub:"real vs synthetic California, packs in 2000",
+      svgS_aria:"Cigarette sales per capita in 2000, real California 41.6 packs, synthetic California 67 packs, a gap of 25.4 packs.",
+      svgS_cat1:"Real California", svgS_cat2:"Synthetic California", svgS_gap:"gap -25.4 packs", svgS_unit:"packs per capita",
+      panelS_cap:"Source, smoking (tidysynth package). Both trajectories start together near 90 packs in 1988, the dashboard shows every year from 1970 to 2000.",
       proj_tag:"Demonstration project - public data (World Bank)",
       proj_h3:"Education & economy in West Africa",
       proj_p:"A dashboard that cross-references public education spending with school outcomes for 10 countries, from 2000 to 2023. From collection (reproducible R script) to cleaning, through to a page you can read in 30 seconds.",
